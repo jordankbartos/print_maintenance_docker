@@ -8,8 +8,7 @@ RUN apk add --no-cache ipptool curl \
     && curl -fsSLO "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/${SUPERCRONIC}" \
     && echo "${SUPERCRONIC_SHA1SUM}  ${SUPERCRONIC}" | sha1sum -c - \
     && chmod +x "${SUPERCRONIC}" \
-    && mv "${SUPERCRONIC}" /usr/local/bin/supercronic \
-    && apk del curl
+    && mv "${SUPERCRONIC}" /usr/local/bin/supercronic
 
 COPY config/print-job.test /opt/print/print-job.test
 COPY scripts/colortest.jpg /opt/print/colortest.jpg

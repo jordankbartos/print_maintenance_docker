@@ -6,4 +6,8 @@ services:
     environment:
       - TZ=${TZ:-America/Detroit}
       - PRINTER_URI=${PRINTER_URI:-ipp://192.168.1.246/ipp/print}
+      - NTFY_URL=${NTFY_URL:-http://192.168.1.253:52345}
+      - NTFY_TOPIC=${NTFY_TOPIC:-home-alerts}
+      - RETRIES=${RETRIES:-3}
+      - RETRY_DELAY_SECONDS=${RETRY_DELAY_SECONDS:-300}
     restart: unless-stopped

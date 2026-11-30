@@ -14,6 +14,15 @@ scheduled with [supercronic](https://github.com/aptible/supercronic).
   **not** accept PDF over IPP; JPEG is the simplest supported format.
 - No CUPS daemon, no printer driver — just the tiny `ipptool` client.
 
+## Retries & alerting
+
+- The print is attempted up to `RETRIES` times (default 3), spaced
+  `RETRY_DELAY_SECONDS` apart (default 300), to ride out transient blips.
+- On success it exits silently — no notification.
+- If every attempt fails, it posts a **high-priority** message to
+  [ntfy](https://ntfy.sh) (see the `ntfy` service) and exits non-zero so the
+  failure also appears in `docker compose logs`.
+
 ## Printer
 
 - Model: EPSON ET-8550 Series
@@ -23,7 +32,7 @@ scheduled with [supercronic](https://github.com/aptible/supercronic).
 ## Setup
 
 ```sh
-cp .env.example .env        # adjust TZ / PRINTER_URI if needed
+cp .env.example .env        # adjust TZ / PRINTER_URI / NTFY_URL if needed
 docker compose up -d --build
 ```
 

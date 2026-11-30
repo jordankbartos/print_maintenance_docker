@@ -10,4 +10,5 @@ services:
       - NTFY_TOPIC=${NTFY_TOPIC:-home-alerts}
       - RETRIES=${RETRIES:-3}
       - RETRY_DELAY_SECONDS=${RETRY_DELAY_SECONDS:-300}
+      - STATE_CHECK_DELAY_SECONDS=${STATE_CHECK_DELAY_SECONDS:-30}
     restart: unless-stopped

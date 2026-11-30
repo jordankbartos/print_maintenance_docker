@@ -22,6 +22,10 @@ scheduled with [supercronic](https://github.com/aptible/supercronic).
 - If every attempt fails, it posts a **high-priority** message to
   [ntfy](https://ntfy.sh) (see the `ntfy` service) and exits non-zero so the
   failure also appears in `docker compose logs`.
+- After a successful submit it waits `STATE_CHECK_DELAY_SECONDS` (default 30)
+  and re-queries the printer; if `printer-state-reasons` reports paper/ink
+  problems (`media-needed`/`media-empty`/`marker-supply-*`), it alerts and
+  exits non-zero.
 
 ## Printer
 

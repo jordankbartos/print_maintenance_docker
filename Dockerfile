@@ -11,6 +11,7 @@ RUN apk add --no-cache ipptool curl \
     && mv "${SUPERCRONIC}" /usr/local/bin/supercronic
 
 COPY config/print-job.test /opt/print/print-job.test
+COPY config/get-attrs.test /opt/print/get-attrs.test
 COPY scripts/colortest.jpg /opt/print/colortest.jpg
 COPY scripts/print.sh /usr/local/bin/print.sh
 COPY config/crontab /opt/print/crontab

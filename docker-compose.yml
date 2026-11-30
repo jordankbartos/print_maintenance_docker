@@ -1,0 +1,9 @@
+services:
+  print-maintenance:
+    build: .
+    platform: linux/arm64
+    container_name: print-maintenance
+    environment:
+      - TZ=${TZ:-America/Detroit}
+      - PRINTER_URI=${PRINTER_URI:-ipp://192.168.1.246/ipp/print}
+    restart: unless-stopped

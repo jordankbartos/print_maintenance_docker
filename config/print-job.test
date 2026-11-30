@@ -1,0 +1,11 @@
+{
+    NAME "Print color test page"
+    VERSION 2.0
+    OPERATION Print-Job
+    GROUP operation-attributes-tag
+    ATTR charset attributes-charset utf-8
+    ATTR naturalLanguage attributes-natural-language en
+    ATTR uri printer-uri $uri
+    ATTR mimeMediaType document-format image/jpeg
+    FILE $filename
+}

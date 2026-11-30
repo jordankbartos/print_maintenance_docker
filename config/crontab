@@ -1,0 +1,2 @@
+# Weekly nozzle-maintenance print (Monday 09:00 local, TZ from env)
+0 9 * * 1 /usr/local/bin/print.sh

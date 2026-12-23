@@ -4,7 +4,7 @@ ENV SUPERCRONIC_VERSION=v0.2.52 \
     SUPERCRONIC_SHA1SUM=142ec4bf0bbea1aef833ff03a2e720734d3e6d3f \
     SUPERCRONIC=supercronic-linux-arm64
 
-RUN apk add --no-cache ipptool curl \
+RUN apk add --no-cache ipptool curl tzdata \
     && curl -fsSLO "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/${SUPERCRONIC}" \
     && echo "${SUPERCRONIC_SHA1SUM}  ${SUPERCRONIC}" | sha1sum -c - \
     && chmod +x "${SUPERCRONIC}" \
